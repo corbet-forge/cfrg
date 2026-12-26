@@ -2,7 +2,7 @@
   "schema": 1,
   "generator": "ccid render v1",
   "tool_revision": "",
-  "manifest_sha256": "6c265e396f46c54783b4ec63df9f7e4736cf15bc175722b82899b0978eb4b6f8",
+  "manifest_sha256": "aa61e5c2f99953f2b46fd46d0d52403cbfc5fdcff52d44b852547d7e8403377a",
   "jobs": {
     "build": {
       "job": "build",
@@ -12,8 +12,7 @@
       ],
       "workflow": "build",
       "command": [
-        "bash",
-        ".ci/run-job.sh"
+        "ccid:run-declared-checks"
       ],
       "runs_on": "linux",
       "events": [
@@ -27,15 +26,14 @@
       "checks": [
         "test",
         "flake-eval",
-        "release-pins"
+        "release-pins",
+        "portable-paths"
       ],
       "workflow": "ci",
       "command": [
-        "bash",
-        ".ci/run-job.sh"
+        "ccid:run-declared-checks"
       ],
       "runs_on": "linux",
-      "fold_portable_paths": "report",
       "archive_inputs": true
     }
   }

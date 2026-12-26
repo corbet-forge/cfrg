@@ -23,14 +23,14 @@ scheduler = "forgejo"
 runs_on = "linux"
 checks = ["test", "flake-eval", "release-pins"]
 workflow = "ci"
-command = ["bash", ".ci/run-job.sh"]
+command = ["ccid:run-declared-checks"]
 
 [jobs.build]
 scheduler = "forgejo"
 runs_on = "linux"
 checks = ["build"]
 workflow = "build"
-command = ["bash", ".ci/run-job.sh"]
+command = ["ccid:run-declared-checks"]
 events = ["manual"]
 
 # Publishes the binary built from this exact commit to the forge's package
